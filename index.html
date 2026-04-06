@@ -7,154 +7,241 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --accent-color: #3498db;
-            --bg-color: #f4f7f6;
-            --card-bg: #ffffff;
-            --text-color: #333333;
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --bg-color: #0f0c29;
+            --bg-gradient: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            --text-color: #2d3748;
+            --text-light: #718096;
+            --border-radius: 20px;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
+            background: var(--bg-gradient);
+            background-attachment: fixed;
             color: var(--text-color);
             line-height: 1.6;
-            padding: 20px;
+            padding: 16px;
+            min-height: 100vh;
         }
 
         header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
+            padding: 20px 16px;
         }
 
         header h1 {
-            color: var(--primary-color);
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: clamp(1.75rem, 5vw, 3rem);
+            margin-bottom: 8px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            font-weight: 300;
         }
 
         .container {
-            max-width: 1000px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
-        .molecule-viewer {
-            display: flex;
+        .properties-panel {
             background: var(--card-bg);
-            border-radius: 15px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             overflow: hidden;
-            margin-bottom: 30px;
-            min-height: 400px;
-            position: relative;
         }
 
         .visual-section {
-            flex: 1;
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #e8f4f8;
-            padding: 40px;
-            position: relative;
+            background: linear-gradient(135deg, #e0f2fe 0%, #ddd6fe 100%);
+            padding: 32px 16px;
+            min-height: 280px;
         }
 
-        /* Tímto zajistíme, že i dlouhé molekuly se vejdou na obrazovku */
         .visual-section svg {
             width: 100%;
             height: 100%;
-            max-height: 300px;
+            max-height: 240px;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
         }
 
-        .info-section {
-            flex: 1;
-            padding: 40px;
+        .info-content {
+            padding: 24px 20px;
         }
 
         .controls {
-            position: absolute;
-            top: 50%;
-            width: 100%;
             display: flex;
-            justify-content: space-between;
-            transform: translateY(-50%);
-            padding: 0 10px;
-            pointer-events: none;
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
         .nav-btn {
-            background-color: var(--accent-color);
+            flex: 1;
+            background: var(--accent-gradient);
             color: white;
             border: none;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            font-size: 24px;
+            border-radius: 12px;
+            height: 56px;
+            font-size: 16px;
             cursor: pointer;
-            pointer-events: auto;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             justify-content: center;
             align-items: center;
+            font-weight: 600;
+            letter-spacing: 0.5px;
         }
 
         .nav-btn:hover {
-            background-color: #2980b9;
-            transform: scale(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
         }
 
         h2.molecule-name {
-            color: var(--primary-color);
-            font-size: 2rem;
-            margin-bottom: 5px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: clamp(1.5rem, 4vw, 2.25rem);
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
         }
 
         h3.molecule-formula {
-            color: var(--accent-color);
-            font-size: 1.2rem;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: clamp(1rem, 3vw, 1.35rem);
             margin-bottom: 20px;
+            font-weight: 600;
         }
 
         .property-group {
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 12px;
+            border-left: 4px solid transparent;
+            border-image: var(--primary-gradient) 1;
         }
 
         .property-group h4 {
-            color: var(--primary-color);
-            margin-bottom: 5px;
-            border-bottom: 2px solid #ecf0f1;
-            padding-bottom: 5px;
+            color: var(--text-color);
+            margin-bottom: 12px;
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            font-weight: 600;
+        }
+
+        .property-group p {
+            color: var(--text-light);
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            line-height: 1.7;
+        }
+
+        .property-group p strong {
+            color: var(--text-color);
+            font-weight: 600;
         }
 
         .chart-container {
             background: var(--card-bg);
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            margin-bottom: 30px;
+            padding: 24px 16px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
-        /* Responzivní design pro mobily */
-        @media (max-width: 768px) {
-            .molecule-viewer {
-                flex-direction: column;
+        .chart-container h2 {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: clamp(1.25rem, 3.5vw, 1.75rem);
+            font-weight: 700;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 32px;
             }
+
+            header {
+                margin-bottom: 40px;
+                padding: 32px 24px;
+            }
+
             .visual-section {
-                min-height: 250px;
-                padding: 20px;
+                padding: 48px;
+                min-height: 400px;
             }
-            .info-section {
-                padding: 20px;
+
+            .visual-section svg {
+                max-height: 300px;
             }
+
+            .info-content {
+                padding: 40px;
+            }
+
+            .properties-panel {
+                margin-bottom: 32px;
+            }
+
             .controls {
-                top: 125px; /* Umístění tlačítek na mobilu nad obrázkem */
+                gap: 16px;
+                margin-bottom: 32px;
+            }
+
+            .nav-btn {
+                height: 64px;
+                font-size: 18px;
+            }
+
+            .chart-container {
+                padding: 40px 32px;
+                margin-bottom: 32px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 24px;
             }
         }
     </style>
@@ -168,11 +255,10 @@
 
     <div class="container">
         
-        <div class="molecule-viewer">
-            <div class="visual-section" id="visual-container">
-                </div>
+        <div class="properties-panel">
+            <div class="visual-section" id="visual-container"></div>
             
-            <div class="info-section">
+            <div class="info-content">
                 <h2 class="molecule-name" id="m-name"></h2>
                 <h3 class="molecule-formula" id="m-formula"></h3>
                 
@@ -193,15 +279,15 @@
                     <p id="m-nature"></p>
                 </div>
             </div>
+        </div>
 
-            <div class="controls">
-                <button class="nav-btn" onclick="prevMolecule()">&#10094;</button>
-                <button class="nav-btn" onclick="nextMolecule()">&#10095;</button>
-            </div>
+        <div class="controls">
+            <button class="nav-btn" onclick="prevMolecule()">&#10094; Předchozí</button>
+            <button class="nav-btn" onclick="nextMolecule()">Další &#10095;</button>
         </div>
 
         <div class="chart-container">
-            <h2 style="text-align: center; margin-bottom: 20px; color: var(--primary-color);">Závislost teploty na délce řetězce</h2>
+            <h2>Závislost teploty na délce řetězce</h2>
             <canvas id="propertiesChart"></canvas>
         </div>
 
@@ -291,12 +377,10 @@
         function updateUI() {
             const mol = molecules[currentIndex];
             
-            // Animace pro infobox
-            const infoSection = document.querySelector('.info-section');
+            const propertiesPanel = document.querySelector('.properties-panel');
             const visualContainer = document.getElementById('visual-container');
             
-            infoSection.style.opacity = 0;
-            visualContainer.style.opacity = 0;
+            propertiesPanel.style.opacity = 0;
             
             setTimeout(() => {
                 document.getElementById('m-name').innerText = mol.name;
@@ -307,13 +391,10 @@
                 document.getElementById('m-uses').innerText = mol.uses;
                 document.getElementById('m-nature').innerText = mol.nature;
                 
-                // Vygenerování nového obrázku podle počtu uhlíků
                 visualContainer.innerHTML = generateAlkaneSVG(mol.c);
                 
-                infoSection.style.transition = "opacity 0.3s";
-                visualContainer.style.transition = "opacity 0.3s";
-                infoSection.style.opacity = 1;
-                visualContainer.style.opacity = 1;
+                propertiesPanel.style.transition = "opacity 0.3s";
+                propertiesPanel.style.opacity = 1;
 
                 updateChartHighlight();
             }, 150);
@@ -344,28 +425,57 @@ function initChart() {
                         {
                             label: 'Teplota tání (°C)',
                             data: mpData,
-                            pointBackgroundColor: '#ecf0f1', // Změněno na pointBackgroundColor
-                            pointBorderColor: '#bdc3c7',     // Změněno na pointBorderColor
+                            pointBackgroundColor: 'rgba(102, 126, 234, 0.2)',
+                            pointBorderColor: '#667eea',
+                            pointBorderWidth: 2,
                             showLine: false,
-                            pointRadius: 5,
-                            pointHoverRadius: 10
+                            pointRadius: 6,
+                            pointHoverRadius: 12,
+                            pointHoverBackgroundColor: '#667eea',
+                            pointHoverBorderColor: '#fff',
+                            pointHoverBorderWidth: 3
                         },
                         {
                             label: 'Teplota varu (°C)',
                             data: bpData,
-                            pointBackgroundColor: '#ecf0f1', // Změněno na pointBackgroundColor
-                            pointBorderColor: '#bdc3c7',     // Změněno na pointBorderColor
+                            pointBackgroundColor: 'rgba(245, 87, 108, 0.2)',
+                            pointBorderColor: '#f5576c',
+                            pointBorderWidth: 2,
                             showLine: false,
-                            pointRadius: 5,
-                            pointHoverRadius: 10
+                            pointRadius: 6,
+                            pointHoverRadius: 12,
+                            pointHoverBackgroundColor: '#f5576c',
+                            pointHoverBorderColor: '#fff',
+                            pointHoverBorderWidth: 3
                         }
                     ]
                 },
                 options: {
                     responsive: true,
+                    maintainAspectRatio: true,
                     plugins: {
-                        legend: { position: 'top' },
+                        legend: { 
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    size: 13,
+                                    weight: '600'
+                                },
+                                color: '#2d3748',
+                                padding: 16,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        },
                         tooltip: {
+                            backgroundColor: 'rgba(45, 55, 72, 0.95)',
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            padding: 12,
+                            borderColor: 'rgba(255, 255, 255, 0.2)',
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            displayColors: true,
                             callbacks: {
                                 label: function(context) {
                                     return context.dataset.label + ': ' + context.parsed.y + ' °C';
@@ -375,10 +485,48 @@ function initChart() {
                     },
                     scales: {
                         y: {
-                            title: { display: true, text: 'Teplota (°C)' }
+                            title: { 
+                                display: true, 
+                                text: 'Teplota (°C)',
+                                font: {
+                                    size: 13,
+                                    weight: '600'
+                                },
+                                color: '#2d3748'
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: '#718096',
+                                font: {
+                                    size: 11
+                                }
+                            }
                         },
                         x: {
-                            title: { display: true, text: 'Název uhlovodíku (rostoucí počet uhlíků)' }
+                            title: { 
+                                display: true, 
+                                text: 'Název uhlovodíku (rostoucí počet uhlíků)',
+                                font: {
+                                    size: 13,
+                                    weight: '600'
+                                },
+                                color: '#2d3748'
+                            },
+                            grid: {
+                                display: false,
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: '#718096',
+                                font: {
+                                    size: 11
+                                },
+                                maxRotation: 45,
+                                minRotation: 0
+                            }
                         }
                     }
                 }
@@ -389,14 +537,13 @@ function initChart() {
         function updateChartHighlight() {
             if (!myChart) return;
             
-            // Ostatní body budou světlé, aktuální barevný
-            const mpColors = molecules.map((_, i) => i === currentIndex ? '#3498db' : '#ecf0f1');
-            const bpColors = molecules.map((_, i) => i === currentIndex ? '#e74c3c' : '#ecf0f1');
+            const mpColors = molecules.map((_, i) => i === currentIndex ? '#667eea' : 'rgba(102, 126, 234, 0.2)');
+            const bpColors = molecules.map((_, i) => i === currentIndex ? '#f5576c' : 'rgba(245, 87, 108, 0.2)');
             
-            const mpBorderColors = molecules.map((_, i) => i === currentIndex ? '#2980b9' : '#bdc3c7');
-            const bpBorderColors = molecules.map((_, i) => i === currentIndex ? '#c0392b' : '#bdc3c7');
+            const mpBorderColors = molecules.map((_, i) => i === currentIndex ? '#764ba2' : '#667eea');
+            const bpBorderColors = molecules.map((_, i) => i === currentIndex ? '#f093fb' : '#f5576c');
             
-            const radii = molecules.map((_, i) => i === currentIndex ? 10 : 5);
+            const radii = molecules.map((_, i) => i === currentIndex ? 12 : 6);
 
             myChart.data.datasets[0].pointBackgroundColor = mpColors;
             myChart.data.datasets[0].pointBorderColor = mpBorderColors;
