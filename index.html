@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Průzkumník Uhlovodíků | Organická chemie</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .molecule-viewer {
+            display: flex;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .visual-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #e8f4f8;
+            padding: 40px;
+            position: relative;
+        }
+
+        /* Tímto zajistíme, že i dlouhé molekuly se vejdou na obrazovku */
+        .visual-section svg {
+            width: 100%;
+            height: 100%;
+            max-height: 300px;
+        }
+
+        .info-section {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 10px;
+            pointer-events: none;
+        }
+
+        .nav-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.3s, transform 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-btn:hover {
+            background-color: #2980b9;
+            transform: scale(1.1);
+        }
+
+        h2.molecule-name {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        h3.molecule-formula {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .property-group {
+            margin-bottom: 15px;
+        }
+
+        .property-group h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+        }
+
+        .chart-container {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        /* Responzivní design pro mobily */
+        @media (max-width: 768px) {
+            .molecule-viewer {
+                flex-direction: column;
+            }
+            .visual-section {
+                min-height: 250px;
+                padding: 20px;
+            }
+            .info-section {
+                padding: 20px;
+            }
+            .controls {
+                top: 125px; /* Umístění tlačítek na mobilu nad obrázkem */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Průzkumník Uhlovodíků</h1>
+        <p>Homologická řada alkanů (C1 až C10)</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="molecule-viewer">
+            <div class="visual-section" id="visual-container">
+                </div>
+            
+            <div class="info-section">
+                <h2 class="molecule-name" id="m-name"></h2>
+                <h3 class="molecule-formula" id="m-formula"></h3>
+                
+                <div class="property-group">
+                    <h4>Fyzikální vlastnosti</h4>
+                    <p><strong>Teplota tání:</strong> <span id="m-mp"></span> °C</p>
+                    <p><strong>Teplota varu:</strong> <span id="m-bp"></span> °C</p>
+                    <p><strong>Skupenství (při 20°C):</strong> <span id="m-state"></span></p>
+                </div>
+
+                <div class="property-group">
+                    <h4>Využití</h4>
+                    <p id="m-uses"></p>
+                </div>
+
+                <div class="property-group">
+                    <h4>Výskyt a získávání</h4>
+                    <p id="m-nature"></p>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="nav-btn" onclick="prevMolecule()">&#10094;</button>
+                <button class="nav-btn" onclick="nextMolecule()">&#10095;</button>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2 style="text-align: center; margin-bottom: 20px; color: var(--primary-color);">Závislost teploty na délce řetězce</h2>
+            <canvas id="propertiesChart"></canvas>
+        </div>
+
+    </div>
+
+    <script>
+        // Funkce, která programově vygeneruje SVG strukturu molekuly podle počtu uhlíků!
+        function generateAlkaneSVG(carbons) {
+            const spacingX = 100;
+            const width = (carbons + 1) * spacingX;
+            const height = 300;
+            const cy = 150;
+            
+            let svg = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid meet">`;
+
+            // Horizontální čáry (C-C)
+            for(let i = 0; i < carbons - 1; i++) {
+                svg += `<line x1="${(i+1)*spacingX}" y1="${cy}" x2="${(i+2)*spacingX}" y2="${cy}" stroke="#333" stroke-width="6"/>`;
+            }
+            
+            // Vertikální čáry (C-H)
+            for(let i = 0; i < carbons; i++) {
+                const cx = (i+1)*spacingX;
+                svg += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-90}" stroke="#333" stroke-width="6"/>`; // horní
+                svg += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy+90}" stroke="#333" stroke-width="6"/>`; // dolní
+            }
+            
+            // Koncové čáry (C-H vlevo a vpravo)
+            svg += `<line x1="${spacingX}" y1="${cy}" x2="${spacingX-90}" y2="${cy}" stroke="#333" stroke-width="6"/>`;
+            svg += `<line x1="${carbons*spacingX}" y1="${cy}" x2="${carbons*spacingX+90}" y2="${cy}" stroke="#333" stroke-width="6"/>`;
+
+            // Vodíky (H) - kreslíme dřív než uhlíky
+            for(let i = 0; i < carbons; i++) {
+                const cx = (i+1)*spacingX;
+                // horní vodíky
+                svg += `<circle cx="${cx}" cy="${cy-90}" r="25" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>`;
+                svg += `<text x="${cx}" y="${cy-82}" fill="#333" font-size="22" text-anchor="middle" font-weight="bold">H</text>`;
+                // dolní vodíky
+                svg += `<circle cx="${cx}" cy="${cy+90}" r="25" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>`;
+                svg += `<text x="${cx}" y="${cy+98}" fill="#333" font-size="22" text-anchor="middle" font-weight="bold">H</text>`;
+            }
+            // levý krajní vodík
+            svg += `<circle cx="${spacingX-90}" cy="${cy}" r="25" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>`;
+            svg += `<text x="${spacingX-90}" y="${cy+8}" fill="#333" font-size="22" text-anchor="middle" font-weight="bold">H</text>`;
+            // pravý krajní vodík
+            svg += `<circle cx="${carbons*spacingX+90}" cy="${cy}" r="25" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>`;
+            svg += `<text x="${carbons*spacingX+90}" y="${cy+8}" fill="#333" font-size="22" text-anchor="middle" font-weight="bold">H</text>`;
+
+            // Uhlíky (C)
+            for(let i = 0; i < carbons; i++) {
+                const cx = (i+1)*spacingX;
+                svg += `<circle cx="${cx}" cy="${cy}" r="40" fill="#333"/>`;
+                svg += `<text x="${cx}" y="${cy+12}" fill="white" font-size="35" text-anchor="middle" font-weight="bold">C</text>`;
+            }
+
+            svg += `</svg>`;
+            return svg;
+        }
+
+        // Databáze 10 molekul (alkany)
+        const molecules = [
+            { name: "Methan", formula: "CH₄", c: 1, mp: -182, bp: -161, state: "Plyn",
+              uses: "Zemní plyn. Využívá se jako palivo a surovina pro chemický průmysl.", nature: "Vzniká tlením biomasy (bahenní plyn) a těží se z podzemí." },
+            { name: "Ethan", formula: "C₂H₆", c: 2, mp: -183, bp: -89, state: "Plyn",
+              uses: "Surovina pro výrobu ethenu (plastů).", nature: "Vyskytuje se v menším množství v zemním plynu." },
+            { name: "Propan", formula: "C₃H₈", c: 3, mp: -188, bp: -42, state: "Plyn",
+              uses: "Ve směsi s butanem (LPG) jako palivo pro vařiče, auta a topení.", nature: "Získává se frakční destilací ropy a ze zemního plynu." },
+            { name: "Butan", formula: "C₄H₁₀", c: 4, mp: -138, bp: -0.5, state: "Plyn",
+              uses: "Hnací plyn ve sprejích, náplň do zapalovačů.", nature: "Rozpuštěn v ropě a plynu." },
+            { name: "Pentan", formula: "C₅H₁₂", c: 5, mp: -130, bp: 36, state: "Kapalina",
+              uses: "Laboratorní rozpouštědlo, nadouvadlo při výrobě polystyrenu.", nature: "Součást lehkých frakcí ropy." },
+            { name: "Hexan", formula: "C₆H₁₄", c: 6, mp: -95, bp: 69, state: "Kapalina",
+              uses: "Průmyslové rozpouštědlo, extrakce rostlinných olejů ze semen.", nature: "Získává se destilací ropy." },
+            { name: "Heptan", formula: "C₇H₁₆", c: 7, mp: -91, bp: 98, state: "Kapalina",
+              uses: "Laboratorní standard (určuje nulový bod oktanové stupnice).", nature: "Běžná složka benzínu z ropy." },
+            { name: "Oktan", formula: "C₈H₁₈", c: 8, mp: -57, bp: 126, state: "Kapalina",
+              uses: "Velmi důležitá složka motorového benzínu.", nature: "Běžná složka z frakční destilace ropy." },
+            { name: "Nonan", formula: "C₉H₂₀", c: 9, mp: -54, bp: 151, state: "Kapalina",
+              uses: "Přidává se do leteckých paliv (kerosinu) a do speciálních rozpouštědel.", nature: "Přirozená součást těžších frakcí ropy." },
+            { name: "Dekan", formula: "C₁₀H₂₂", c: 10, mp: -30, bp: 174, state: "Kapalina",
+              uses: "Důležitá složka motorové nafty a rozpouštědlo.", nature: "Získává se destilací surové ropy." }
+        ];
+
+        let currentIndex = 0;
+        let myChart = null;
+
+        function updateUI() {
+            const mol = molecules[currentIndex];
+            
+            // Animace pro infobox
+            const infoSection = document.querySelector('.info-section');
+            const visualContainer = document.getElementById('visual-container');
+            
+            infoSection.style.opacity = 0;
+            visualContainer.style.opacity = 0;
+            
+            setTimeout(() => {
+                document.getElementById('m-name').innerText = mol.name;
+                document.getElementById('m-formula').innerText = mol.formula;
+                document.getElementById('m-mp').innerText = mol.mp;
+                document.getElementById('m-bp').innerText = mol.bp;
+                document.getElementById('m-state').innerText = mol.state;
+                document.getElementById('m-uses').innerText = mol.uses;
+                document.getElementById('m-nature').innerText = mol.nature;
+                
+                // Vygenerování nového obrázku podle počtu uhlíků
+                visualContainer.innerHTML = generateAlkaneSVG(mol.c);
+                
+                infoSection.style.transition = "opacity 0.3s";
+                visualContainer.style.transition = "opacity 0.3s";
+                infoSection.style.opacity = 1;
+                visualContainer.style.opacity = 1;
+
+                updateChartHighlight();
+            }, 150);
+        }
+
+        function nextMolecule() {
+            currentIndex = (currentIndex + 1) % molecules.length;
+            updateUI();
+        }
+
+        function prevMolecule() {
+            currentIndex = (currentIndex - 1 + molecules.length) % molecules.length;
+            updateUI();
+        }
+
+function initChart() {
+            const ctx = document.getElementById('propertiesChart').getContext('2d');
+            
+            const labels = molecules.map(m => m.name);
+            const mpData = molecules.map(m => m.mp);
+            const bpData = molecules.map(m => m.bp);
+
+            myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Teplota tání (°C)',
+                            data: mpData,
+                            pointBackgroundColor: '#ecf0f1', // Změněno na pointBackgroundColor
+                            pointBorderColor: '#bdc3c7',     // Změněno na pointBorderColor
+                            showLine: false,
+                            pointRadius: 5,
+                            pointHoverRadius: 10
+                        },
+                        {
+                            label: 'Teplota varu (°C)',
+                            data: bpData,
+                            pointBackgroundColor: '#ecf0f1', // Změněno na pointBackgroundColor
+                            pointBorderColor: '#bdc3c7',     // Změněno na pointBorderColor
+                            showLine: false,
+                            pointRadius: 5,
+                            pointHoverRadius: 10
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + ' °C';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            title: { display: true, text: 'Teplota (°C)' }
+                        },
+                        x: {
+                            title: { display: true, text: 'Název uhlovodíku (rostoucí počet uhlíků)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Funkce pro zvýraznění aktuálně vybrané molekuly v grafu
+        function updateChartHighlight() {
+            if (!myChart) return;
+            
+            // Ostatní body budou světlé, aktuální barevný
+            const mpColors = molecules.map((_, i) => i === currentIndex ? '#3498db' : '#ecf0f1');
+            const bpColors = molecules.map((_, i) => i === currentIndex ? '#e74c3c' : '#ecf0f1');
+            
+            const mpBorderColors = molecules.map((_, i) => i === currentIndex ? '#2980b9' : '#bdc3c7');
+            const bpBorderColors = molecules.map((_, i) => i === currentIndex ? '#c0392b' : '#bdc3c7');
+            
+            const radii = molecules.map((_, i) => i === currentIndex ? 10 : 5);
+
+            myChart.data.datasets[0].pointBackgroundColor = mpColors;
+            myChart.data.datasets[0].pointBorderColor = mpBorderColors;
+            myChart.data.datasets[0].pointRadius = radii;
+
+            myChart.data.datasets[1].pointBackgroundColor = bpColors;
+            myChart.data.datasets[1].pointBorderColor = bpBorderColors;
+            myChart.data.datasets[1].pointRadius = radii;
+
+            myChart.update();
+        }
+        
+        // Klávesové zkratky pro přepínání šipkami na klávesnici
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextMolecule();
+            if (e.key === 'ArrowLeft') prevMolecule();
+        });
+
+        window.onload = () => {
+            initChart();
+            updateUI(); // zavolá i updateChartHighlight
+        };
+    </script>
+</body>
+</html>
