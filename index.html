@@ -7,17 +7,16 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
-            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-            --bg-color: #0f0c29;
-            --bg-gradient: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            --primary-color: #2c5f2d;
+            --secondary-color: #1e3a20;
+            --accent-color: #4a7c59;
+            --bg-color: #1a3a1c;
             --card-bg: rgba(255, 255, 255, 0.95);
-            --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             --text-color: #2d3748;
-            --text-light: #718096;
-            --border-radius: 20px;
+            --text-light: #5a6c7d;
+            --border-radius: 12px;
+            --chalk-white: #f5f5f5;
         }
 
         * {
@@ -28,12 +27,37 @@
         }
 
         body {
-            background: var(--bg-gradient);
+            background: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 20px 20px, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                radial-gradient(circle at 60px 60px, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 80px 80px;
             background-attachment: fixed;
             color: var(--text-color);
             line-height: 1.6;
             padding: 16px;
             min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" opacity="0.18"><polygon points="50,30 65,38 65,54 50,62 35,54 35,38" fill="none" stroke="%23e8e8e8" stroke-width="1.5"/><circle cx="50" cy="46" r="18" fill="none" stroke="%23e8e8e8" stroke-width="1" stroke-dasharray="2,2"/><text x="10" y="85" fill="%23e8e8e8" font-size="14" font-family="Arial">C₆H₆</text><circle cx="150" cy="40" r="8" fill="none" stroke="%23e8e8e8" stroke-width="1.5"/><line x1="150" y1="48" x2="150" y2="70" stroke="%23e8e8e8" stroke-width="1.5"/><circle cx="150" cy="78" r="8" fill="none" stroke="%23e8e8e8" stroke-width="1.5"/><line x1="158" y1="78" x2="180" y2="78" stroke="%23e8e8e8" stroke-width="1.5"/><circle cx="188" cy="78" r="8" fill="none" stroke="%23e8e8e8" stroke-width="1.5"/><text x="140" y="105" fill="%23e8e8e8" font-size="12" font-family="Arial">C₃H₈</text><text x="220" y="50" fill="%23e8e8e8" font-size="16" font-family="Arial">CH₄</text><circle cx="250" cy="80" r="10" fill="none" stroke="%23e8e8e8" stroke-width="1.5"/><line x1="240" y1="80" x2="230" y2="80" stroke="%23e8e8e8" stroke-width="1"/><line x1="260" y1="80" x2="270" y2="80" stroke="%23e8e8e8" stroke-width="1"/><line x1="250" y1="70" x2="250" y2="60" stroke="%23e8e8e8" stroke-width="1"/><line x1="250" y1="90" x2="250" y2="100" stroke="%23e8e8e8" stroke-width="1"/><polygon points="50,180 65,188 65,204 50,212 35,204 35,188" fill="none" stroke="%23e8e8e8" stroke-width="1.5"/><text x="30" y="230" fill="%23e8e8e8" font-size="12" font-family="Arial">C₆H₁₂</text><circle cx="150" cy="200" r="8" fill="none" stroke="%23e8e8e8" stroke-width="1.5"/><line x1="158" y1="200" x2="180" y2="200" stroke="%23e8e8e8" stroke-width="1.5"/><circle cx="188" cy="200" r="8" fill="none" stroke="%23e8e8e8" stroke-width="1.5"/><text x="145" y="225" fill="%23e8e8e8" font-size="12" font-family="Arial">C₂H₆</text><text x="220" y="210" fill="%23e8e8e8" font-size="14" font-family="Arial">C₄H₁₀</text></svg>');
+            background-repeat: repeat;
+            background-size: 300px 300px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
         }
 
         header {
@@ -43,23 +67,21 @@
         }
 
         header h1 {
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--chalk-white);
             font-size: clamp(1.75rem, 5vw, 3rem);
             margin-bottom: 8px;
-            font-weight: 800;
-            letter-spacing: -0.02em;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         header p {
-            color: rgba(255, 255, 255, 0.9);
+            color: rgba(245, 245, 245, 0.85);
             font-size: clamp(0.9rem, 2.5vw, 1.1rem);
             font-weight: 300;
         }
 
-        .container {
+        header {
             max-width: 1200px;
             margin: 0 auto;
         }
@@ -78,7 +100,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #e0f2fe 0%, #ddd6fe 100%);
+            background: #f8f9fa;
             padding: 32px 16px;
             min-height: 280px;
         }
@@ -102,15 +124,15 @@
 
         .nav-btn {
             flex: 1;
-            background: var(--accent-gradient);
+            background: var(--accent-color);
             color: white;
             border: none;
-            border-radius: 12px;
+            border-radius: 8px;
             height: 56px;
             font-size: 16px;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -119,8 +141,9 @@
         }
 
         .nav-btn:hover {
+            background: var(--primary-color);
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
         }
 
         .nav-btn:active {
@@ -128,10 +151,7 @@
         }
 
         h2.molecule-name {
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--primary-color);
             font-size: clamp(1.5rem, 4vw, 2.25rem);
             margin-bottom: 8px;
             font-weight: 700;
@@ -139,10 +159,7 @@
         }
 
         h3.molecule-formula {
-            background: var(--secondary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--secondary-color);
             font-size: clamp(1rem, 3vw, 1.35rem);
             margin-bottom: 20px;
             font-weight: 600;
@@ -151,10 +168,9 @@
         .property-group {
             margin-bottom: 20px;
             padding: 16px;
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
-            border-radius: 12px;
-            border-left: 4px solid transparent;
-            border-image: var(--primary-gradient) 1;
+            background: rgba(74, 124, 89, 0.08);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
         }
 
         .property-group h4 {
@@ -183,17 +199,25 @@
             margin-bottom: 24px;
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
+            min-height: 400px;
+        }
+
+        .chart-container canvas {
+            min-height: 350px;
+            max-height: 450px;
         }
 
         .chart-container h2 {
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--primary-color);
             text-align: center;
             margin-bottom: 20px;
             font-size: clamp(1.25rem, 3.5vw, 1.75rem);
             font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         @media (min-width: 768px) {
@@ -237,6 +261,10 @@
                 padding: 40px 32px;
                 margin-bottom: 32px;
             }
+
+            .chart-container canvas {
+                max-height: 400px;
+            }
         }
 
         @media (min-width: 1024px) {
@@ -267,6 +295,7 @@
                     <p><strong>Teplota tání:</strong> <span id="m-mp"></span> °C</p>
                     <p><strong>Teplota varu:</strong> <span id="m-bp"></span> °C</p>
                     <p><strong>Skupenství (při 20°C):</strong> <span id="m-state"></span></p>
+                    <p><strong>Toxicita:</strong> <span id="m-toxic"></span></p>
                 </div>
 
                 <div class="property-group">
@@ -323,24 +352,24 @@
             for(let i = 0; i < carbons; i++) {
                 const cx = (i+1)*spacingX;
                 // horní vodíky
-                svg += `<circle cx="${cx}" cy="${cy-90}" r="25" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>`;
-                svg += `<text x="${cx}" y="${cy-82}" fill="#333" font-size="22" text-anchor="middle" font-weight="bold">H</text>`;
+                svg += `<circle cx="${cx}" cy="${cy-90}" r="25" fill="#ffffff" stroke="#333" stroke-width="2"/>`;
+                svg += `<text x="${cx}" y="${cy-82}" fill="#000" font-size="22" text-anchor="middle" font-weight="bold">H</text>`;
                 // dolní vodíky
-                svg += `<circle cx="${cx}" cy="${cy+90}" r="25" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>`;
-                svg += `<text x="${cx}" y="${cy+98}" fill="#333" font-size="22" text-anchor="middle" font-weight="bold">H</text>`;
+                svg += `<circle cx="${cx}" cy="${cy+90}" r="25" fill="#ffffff" stroke="#333" stroke-width="2"/>`;
+                svg += `<text x="${cx}" y="${cy+98}" fill="#000" font-size="22" text-anchor="middle" font-weight="bold">H</text>`;
             }
             // levý krajní vodík
-            svg += `<circle cx="${spacingX-90}" cy="${cy}" r="25" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>`;
-            svg += `<text x="${spacingX-90}" y="${cy+8}" fill="#333" font-size="22" text-anchor="middle" font-weight="bold">H</text>`;
+            svg += `<circle cx="${spacingX-90}" cy="${cy}" r="25" fill="#ffffff" stroke="#333" stroke-width="2"/>`;
+            svg += `<text x="${spacingX-90}" y="${cy+8}" fill="#000" font-size="22" text-anchor="middle" font-weight="bold">H</text>`;
             // pravý krajní vodík
-            svg += `<circle cx="${carbons*spacingX+90}" cy="${cy}" r="25" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>`;
-            svg += `<text x="${carbons*spacingX+90}" y="${cy+8}" fill="#333" font-size="22" text-anchor="middle" font-weight="bold">H</text>`;
+            svg += `<circle cx="${carbons*spacingX+90}" cy="${cy}" r="25" fill="#ffffff" stroke="#333" stroke-width="2"/>`;
+            svg += `<text x="${carbons*spacingX+90}" y="${cy+8}" fill="#000" font-size="22" text-anchor="middle" font-weight="bold">H</text>`;
 
             // Uhlíky (C)
             for(let i = 0; i < carbons; i++) {
                 const cx = (i+1)*spacingX;
-                svg += `<circle cx="${cx}" cy="${cy}" r="40" fill="#333"/>`;
-                svg += `<text x="${cx}" y="${cy+12}" fill="white" font-size="35" text-anchor="middle" font-weight="bold">C</text>`;
+                svg += `<circle cx="${cx}" cy="${cy}" r="40" fill="#000000"/>`;
+                svg += `<text x="${cx}" y="${cy+12}" fill="#ffffff" font-size="35" text-anchor="middle" font-weight="bold">C</text>`;
             }
 
             svg += `</svg>`;
@@ -349,26 +378,36 @@
 
         // Databáze 10 molekul (alkany)
         const molecules = [
-            { name: "Methan", formula: "CH₄", c: 1, mp: -182, bp: -161, state: "Plyn",
-              uses: "Zemní plyn. Využívá se jako palivo a surovina pro chemický průmysl.", nature: "Vzniká tlením biomasy (bahenní plyn) a těží se z podzemí." },
-            { name: "Ethan", formula: "C₂H₆", c: 2, mp: -183, bp: -89, state: "Plyn",
-              uses: "Surovina pro výrobu ethenu (plastů).", nature: "Vyskytuje se v menším množství v zemním plynu." },
-            { name: "Propan", formula: "C₃H₈", c: 3, mp: -188, bp: -42, state: "Plyn",
-              uses: "Ve směsi s butanem (LPG) jako palivo pro vařiče, auta a topení.", nature: "Získává se frakční destilací ropy a ze zemního plynu." },
-            { name: "Butan", formula: "C₄H₁₀", c: 4, mp: -138, bp: -0.5, state: "Plyn",
-              uses: "Hnací plyn ve sprejích, náplň do zapalovačů.", nature: "Rozpuštěn v ropě a plynu." },
-            { name: "Pentan", formula: "C₅H₁₂", c: 5, mp: -130, bp: 36, state: "Kapalina",
-              uses: "Laboratorní rozpouštědlo, nadouvadlo při výrobě polystyrenu.", nature: "Součást lehkých frakcí ropy." },
-            { name: "Hexan", formula: "C₆H₁₄", c: 6, mp: -95, bp: 69, state: "Kapalina",
-              uses: "Průmyslové rozpouštědlo, extrakce rostlinných olejů ze semen.", nature: "Získává se destilací ropy." },
-            { name: "Heptan", formula: "C₇H₁₆", c: 7, mp: -91, bp: 98, state: "Kapalina",
-              uses: "Laboratorní standard (určuje nulový bod oktanové stupnice).", nature: "Běžná složka benzínu z ropy." },
-            { name: "Oktan", formula: "C₈H₁₈", c: 8, mp: -57, bp: 126, state: "Kapalina",
-              uses: "Velmi důležitá složka motorového benzínu.", nature: "Běžná složka z frakční destilace ropy." },
-            { name: "Nonan", formula: "C₉H₂₀", c: 9, mp: -54, bp: 151, state: "Kapalina",
-              uses: "Přidává se do leteckých paliv (kerosinu) a do speciálních rozpouštědel.", nature: "Přirozená součást těžších frakcí ropy." },
-            { name: "Dekan", formula: "C₁₀H₂₂", c: 10, mp: -30, bp: 174, state: "Kapalina",
-              uses: "Důležitá složka motorové nafty a rozpouštědlo.", nature: "Získává se destilací surové ropy." }
+            { name: "Methan", formula: "CH₄", c: 1, mp: -182, bp: -161, state: "Plyn", toxic: "Nízká",
+              uses: "Zemní plyn. Využívá se jako palivo v domácnostech a průmyslu. Je hlavní složkou bioplynu, který vzniká rozkladem organického odpadu. Používá se také jako surovina pro výrobu vodíku, methanolu a dalších chemikálií. V komprimované formě (CNG) slouží jako ekologické palivo pro automobily.", 
+              nature: "Vzniká tlením biomasy (bahenní plyn) a těží se z podzemí." },
+            { name: "Ethan", formula: "C₂H₆", c: 2, mp: -183, bp: -89, state: "Plyn", toxic: "Nízká",
+              uses: "Surovina pro výrobu ethenu (plastů). Ethen se používá k výrobě polyethylenu, který je nejrozšířenějším plastem na světě. Ethan se také využívá jako chladivo a v petrochemickém průmyslu. Při krakování ethanu vznikají cenné chemické látky pro výrobu detergentů a rozpouštědel.", 
+              nature: "Vyskytuje se v menším množství v zemním plynu." },
+            { name: "Propan", formula: "C₃H₈", c: 3, mp: -188, bp: -42, state: "Plyn", toxic: "Nízká",
+              uses: "Ve směsi s butanem (LPG) jako palivo pro vařiče, auta a topení. LPG je oblíbené alternativní palivo díky nižším emisím než benzín. Propan se používá v kempingových zařízeních, na grilování a jako pohonná hmota pro vysokozdvižné vozíky. V průmyslu slouží jako chladivo a aerosol.", 
+              nature: "Získává se frakční destilací ropy a ze zemního plynu." },
+            { name: "Butan", formula: "C₄H₁₀", c: 4, mp: -138, bp: -0.5, state: "Plyn", toxic: "Střední",
+              uses: "Hnací plyn ve sprejích, náplň do zapalovačů. Používá se jako palivo pro přenosné vařiče a kempingové lampy. Butan je důležitou složkou LPG a využívá se při výrobě syntetického kaučuku. V petrochemii slouží jako surovina pro výrobu butadienu, který se používá na pneumatiky.", 
+              nature: "Rozpuštěn v ropě a plynu." },
+            { name: "Pentan", formula: "C₅H₁₂", c: 5, mp: -130, bp: 36, state: "Kapalina", toxic: "Střední",
+              uses: "Laboratorní rozpouštědlo, nadouvadlo při výrobě polystyrenu. Pentan se používá jako nadouvadlo pro výrobu izolačních pěn, například pro ledničky a stavební izolace. Je součástí benzínu a používá se jako rozpouštědlo v laboratořích. Díky nízkému bodu varu se využívá v geotermálních elektrárnách jako pracovní médium.", 
+              nature: "Součást lehkých frakcí ropy." },
+            { name: "Hexan", formula: "C₆H₁₄", c: 6, mp: -95, bp: 69, state: "Kapalina", toxic: "Vysoká",
+              uses: "Průmyslové rozpouštědlo, extrakce rostlinných olejů ze semen. Hexan se hojně používá v potravinářském průmyslu k extrakci olejů ze sóji, slunečnice a dalších semen. Je důležitým rozpouštědlem v chemických laboratořích a při čištění elektronických součástek. Používá se také při výrobě lepidel a laků.", 
+              nature: "Získává se destilací ropy." },
+            { name: "Heptan", formula: "C₇H₁₆", c: 7, mp: -91, bp: 98, state: "Kapalina", toxic: "Vysoká",
+              uses: "Laboratorní standard (určuje nulový bod oktanové stupnice). Heptan má oktanové číslo 0 a používá se jako referenční látka při testování kvality benzínu. Je součástí benzínu a používá se jako rozpouštědlo v laboratořích. V průmyslu slouží při výrobě speciálních chemikálií a jako čisticí prostředek.", 
+              nature: "Běžná složka benzínu z ropy." },
+            { name: "Oktan", formula: "C₈H₁₈", c: 8, mp: -57, bp: 126, state: "Kapalina", toxic: "Vysoká",
+              uses: "Velmi důležitá složka motorového benzínu. Oktan má oktanové číslo 100 a slouží jako referenční látka pro měření kvality paliv. Vyšší obsah oktanu v benzínu znamená lepší odolnost proti klepání motoru. Používá se také jako rozpouštědlo a surovina v chemickém průmyslu. Je klíčovou složkou prémiových benzínů.", 
+              nature: "Běžná složka z frakční destilace ropy." },
+            { name: "Nonan", formula: "C₉H₂₀", c: 9, mp: -54, bp: 151, state: "Kapalina", toxic: "Vysoká",
+              uses: "Přidává se do leteckých paliv (kerosinu) a do speciálních rozpouštědel. Nonan zlepšuje vlastnosti kerosinu a zvyšuje jeho energetickou hodnotu. Používá se v chemickém průmyslu jako rozpouštědlo a při výrobě parfémů. Je součástí dieselových paliv a mazacích olejů pro speciální aplikace.", 
+              nature: "Přirozená součást těžších frakcí ropy." },
+            { name: "Dekan", formula: "C₁₀H₂₂", c: 10, mp: -30, bp: 174, state: "Kapalina", toxic: "Vysoká",
+              uses: "Důležitá složka motorové nafty a rozpouštědlo. Dekan tvoří významnou část dieselových paliv a zlepšuje jejich spalovací vlastnosti. Používá se jako rozpouštědlo v průmyslu a při výrobě detergentů. Je součástí mazacích olejů a parafínů. V laboratořích slouží jako standardní látka při chromatografii.", 
+              nature: "Získává se destilací surové ropy." }
         ];
 
         let currentIndex = 0;
@@ -388,6 +427,7 @@
                 document.getElementById('m-mp').innerText = mol.mp;
                 document.getElementById('m-bp').innerText = mol.bp;
                 document.getElementById('m-state').innerText = mol.state;
+                document.getElementById('m-toxic').innerText = mol.toxic;
                 document.getElementById('m-uses').innerText = mol.uses;
                 document.getElementById('m-nature').innerText = mol.nature;
                 
@@ -425,44 +465,44 @@ function initChart() {
                         {
                             label: 'Teplota tání (°C)',
                             data: mpData,
-                            pointBackgroundColor: 'rgba(102, 126, 234, 0.2)',
-                            pointBorderColor: '#667eea',
+                            pointBackgroundColor: '#cccccc',
+                            pointBorderColor: '#999999',
                             pointBorderWidth: 2,
                             showLine: false,
-                            pointRadius: 6,
-                            pointHoverRadius: 12,
-                            pointHoverBackgroundColor: '#667eea',
-                            pointHoverBorderColor: '#fff',
-                            pointHoverBorderWidth: 3
+                            pointRadius: 7,
+                            pointHoverRadius: 10,
+                            pointHoverBackgroundColor: '#666666',
+                            pointHoverBorderColor: '#333',
+                            pointHoverBorderWidth: 2
                         },
                         {
                             label: 'Teplota varu (°C)',
                             data: bpData,
-                            pointBackgroundColor: 'rgba(245, 87, 108, 0.2)',
-                            pointBorderColor: '#f5576c',
+                            pointBackgroundColor: '#cccccc',
+                            pointBorderColor: '#999999',
                             pointBorderWidth: 2,
                             showLine: false,
-                            pointRadius: 6,
-                            pointHoverRadius: 12,
-                            pointHoverBackgroundColor: '#f5576c',
-                            pointHoverBorderColor: '#fff',
-                            pointHoverBorderWidth: 3
+                            pointRadius: 7,
+                            pointHoverRadius: 10,
+                            pointHoverBackgroundColor: '#666666',
+                            pointHoverBorderColor: '#333',
+                            pointHoverBorderWidth: 2
                         }
                     ]
                 },
                 options: {
                     responsive: true,
-                    maintainAspectRatio: true,
+                    maintainAspectRatio: false,
                     plugins: {
                         legend: { 
                             position: 'top',
                             labels: {
                                 font: {
-                                    size: 13,
+                                    size: window.innerWidth < 768 ? 14 : 13,
                                     weight: '600'
                                 },
                                 color: '#2d3748',
-                                padding: 16,
+                                padding: window.innerWidth < 768 ? 12 : 16,
                                 usePointStyle: true,
                                 pointStyle: 'circle'
                             }
@@ -489,7 +529,7 @@ function initChart() {
                                 display: true, 
                                 text: 'Teplota (°C)',
                                 font: {
-                                    size: 13,
+                                    size: window.innerWidth < 768 ? 15 : 13,
                                     weight: '600'
                                 },
                                 color: '#2d3748'
@@ -501,7 +541,7 @@ function initChart() {
                             ticks: {
                                 color: '#718096',
                                 font: {
-                                    size: 11
+                                    size: window.innerWidth < 768 ? 13 : 11
                                 }
                             }
                         },
@@ -510,7 +550,7 @@ function initChart() {
                                 display: true, 
                                 text: 'Název uhlovodíku (rostoucí počet uhlíků)',
                                 font: {
-                                    size: 13,
+                                    size: window.innerWidth < 768 ? 15 : 13,
                                     weight: '600'
                                 },
                                 color: '#2d3748'
@@ -522,7 +562,7 @@ function initChart() {
                             ticks: {
                                 color: '#718096',
                                 font: {
-                                    size: 11
+                                    size: window.innerWidth < 768 ? 13 : 11
                                 },
                                 maxRotation: 45,
                                 minRotation: 0
@@ -537,13 +577,13 @@ function initChart() {
         function updateChartHighlight() {
             if (!myChart) return;
             
-            const mpColors = molecules.map((_, i) => i === currentIndex ? '#667eea' : 'rgba(102, 126, 234, 0.2)');
-            const bpColors = molecules.map((_, i) => i === currentIndex ? '#f5576c' : 'rgba(245, 87, 108, 0.2)');
+            const mpColors = molecules.map((_, i) => i === currentIndex ? '#2563eb' : '#cccccc');
+            const bpColors = molecules.map((_, i) => i === currentIndex ? '#dc2626' : '#cccccc');
             
-            const mpBorderColors = molecules.map((_, i) => i === currentIndex ? '#764ba2' : '#667eea');
-            const bpBorderColors = molecules.map((_, i) => i === currentIndex ? '#f093fb' : '#f5576c');
+            const mpBorderColors = molecules.map((_, i) => i === currentIndex ? '#1d4ed8' : '#999999');
+            const bpBorderColors = molecules.map((_, i) => i === currentIndex ? '#b91c1c' : '#999999');
             
-            const radii = molecules.map((_, i) => i === currentIndex ? 12 : 6);
+            const radii = molecules.map((_, i) => i === currentIndex ? 10 : 7);
 
             myChart.data.datasets[0].pointBackgroundColor = mpColors;
             myChart.data.datasets[0].pointBorderColor = mpBorderColors;
